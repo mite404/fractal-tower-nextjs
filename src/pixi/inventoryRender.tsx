@@ -1,4 +1,4 @@
-import { Graphics, Container, Application, type PointData, Sprite } from "pixi.js";
+import { Graphics, Container, Application, type PointData } from "pixi.js";
 import type { GameState, Piece } from "../type";
 import { addInput } from "../input";
 
@@ -6,7 +6,7 @@ let inventory: Container;
 let mousePos: PointData;
 let xOffset = 750
 let yStart = 50
-let spacing = 70
+const spacing = 70
 let maxOffSetx = 0
 const pieceSet = new Map<string, Container>();
 
@@ -40,7 +40,7 @@ function renderAllPieces(
       const pieceContainer = createPieceContainer(pieces.indexOf(piece), xOffset, yStart, spacing)
       maxOffSetx = Math.max(pieceContainer.width, maxOffSetx)
       yStart = pieceContainer.height + yStart + spacing
-      
+
       inventory.addChild(pieceContainer);
       pieceContainer.label = `piece-${piece.id}`;
 

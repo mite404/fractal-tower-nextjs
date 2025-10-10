@@ -1,9 +1,8 @@
 import type {
-	buttonClick,
 	CellClick,
 	InputEvent,
 	MouseUp,
-	PiecePickedUp,
+	PiecePickedUp
 } from "./input";
 import {
 	type GameState,

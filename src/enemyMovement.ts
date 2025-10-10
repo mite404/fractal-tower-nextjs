@@ -3,17 +3,13 @@ import type { Enemy, Cell } from "./type";
 
 export function moveEnemyTowardTarget(enemy: Enemy, finalPath: Cell[]): void {
   const target = enemy.to
+
+  if (!target) return
+  if (!target.x || !target.y) return
+
+
   const index = finalPath.findIndex(node => node.x === target.x && node.y === target.y)
   console.log('Current index:', index, 'Target:', target, 'Next target:', finalPath[index + 1])
-
-  if (!target)
-    throw new Error('Enemy sprite should be destroyed')
-
-  if (!target.x || !target.y) {
-    throw new Error('Enemy has no valid target cell')
-  }
-
-  // add check for 
 
   if (target) {
     // Move right

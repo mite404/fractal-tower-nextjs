@@ -13,7 +13,10 @@ export type GameState = {
 	finalPath: Cell[]; // this is the path that the enemies are going to take
 	selectingFinalPath: boolean; // flag for when player is choosing final path
 	validFinalPath: boolean;
+	longestPath: []
+	validPath: boolean
 	winlose: "Playing" | "Win" | "Lose";
+	time: number
 };
 
 export type Player = {

@@ -53,7 +53,7 @@ export const initialGameState: GameState = {
 			maxHealth: 100,
 			speed: 1, // cells per second
 			to: mockPath[1],
-			currentPosition: mockPath[0],
+			currentPosition: { x: mockPath[0].x!, y: mockPath[0].y! },
 			gold: 20,
 		},
 	],

@@ -1,4 +1,4 @@
-import { startingHand } from "./types/pieces.ts";
+import { startingHand } from "./types/pieces";
 
 export type GameState = {
 	player: Player;
@@ -161,4 +161,7 @@ export const initialGameState: GameState = {
 	validFinalPath: false,
 	finalPath: [],
 	selectingFinalPath: false,
+	longestPath: [],
+	validPath: false,
+	time: 0
 };

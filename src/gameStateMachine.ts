@@ -5,10 +5,7 @@ import type {
 	PiecePickedUp
 } from "./input";
 import {
-	type GameState,
-	createEmptyGrid,
-	initialPlayer,
-	type Cell,
+	type GameState
 } from "./type";
 import { defaultTower } from "./types/pieces";
 import { canPlacePiece, placePiece } from "./gameEngine/gameLogic";
@@ -27,54 +24,54 @@ import {
 // }
 
 // this will need to be translated somehow to work w/ path logic of Type Cell
-const mockPath: Cell[] = [
-	{ type: "path", x: 3, y: 0 },
-	{ type: "path", x: 4, y: 3 },
-	{ type: "path", x: 5, y: 3 },
-	{ type: "path", x: 6, y: 4 },
-	{ type: "path", x: 6, y: 5 },
-	{ type: "path", x: 6, y: 3 },
-	{ type: "path", x: 6, y: 6 },
-	{ type: "path", x: 7, y: 6 },
-	{ type: "path", x: 8, y: 6 },
-	{ type: "path", x: 3, y: 9 },
-];
+// const mockPath: Cell[] = [
+// 	{ type: "path", x: 3, y: 0 },
+// 	{ type: "path", x: 4, y: 3 },
+// 	{ type: "path", x: 5, y: 3 },
+// 	{ type: "path", x: 6, y: 4 },
+// 	{ type: "path", x: 6, y: 5 },
+// 	{ type: "path", x: 6, y: 3 },
+// 	{ type: "path", x: 6, y: 6 },
+// 	{ type: "path", x: 7, y: 6 },
+// 	{ type: "path", x: 8, y: 6 },
+// 	{ type: "path", x: 3, y: 9 },
+// ];
 
-export const initialGameState: GameState = {
-	player: initialPlayer,
-	phase: "Build",
-	grid: createEmptyGrid(),
-	wave: 0,
-	enemies: [
-		{
-			id: "enemy-1",
-			type: "basic",
-			currentHealth: 100,
-			maxHealth: 100,
-			speed: 1, // cells per second
-			to: mockPath[1],
-			currentPosition: { x: mockPath[0].x!, y: mockPath[0].y! },
-			gold: 20,
-		},
-	],
-	towers: [
-		{
-			id: 'tower-test-01',
-			type: 'basic',
-			pieceId: 'test',
-			position: { x: 3, y: 3 },
-			damage: 50,
-			range: 50,
-			fireRate: 50,
-			cooldown: 50,
-		}
-	],
-	pieces: [],
-	longestPath: [],
-	validPath: false,
-	winlose: "Playing",
-	time: 0,
-};
+// export const initialGameState: GameState = {
+// 	player: initialPlayer,
+// 	phase: "Build",
+// 	grid: createEmptyGrid(),
+// 	wave: 0,
+// 	enemies: [
+// 		{
+// 			id: "enemy-1",
+// 			type: "basic",
+// 			currentHealth: 100,
+// 			maxHealth: 100,
+// 			speed: 1, // cells per second
+// 			to: mockPath[1],
+// 			currentPosition: { x: mockPath[0].x!, y: mockPath[0].y! },
+// 			gold: 20,
+// 		},
+// 	],
+// 	towers: [
+// 		{
+// 			id: 'tower-test-01',
+// 			type: 'basic',
+// 			pieceId: 'test',
+// 			position: { x: 3, y: 3 },
+// 			damage: 50,
+// 			range: 50,
+// 			fireRate: 50,
+// 			cooldown: 50,
+// 		}
+// 	],
+// 	pieces: [],
+// 	longestPath: [],
+// 	validPath: false,
+// 	winlose: "Playing",
+// 	time: 0,
+// };
 
 export function loop(inputs: InputEvent[], gameState: GameState): GameState {
 	let newGameState = structuredClone(gameState);
@@ -197,30 +194,30 @@ function updateGridWithClicks(
 	cellClickEvent: CellClick
 ): void {
 	if (
-		gameState.grid[cellClickEvent.cellX][cellClickEvent.cellY].type ==
+		gameState.grid[cellClickEvent.cellY][cellClickEvent.cellY].type ==
 		"path"
 	) {
-		gameState.grid[cellClickEvent.cellX][cellClickEvent.cellY].type =
+		gameState.grid[cellClickEvent.cellY][cellClickEvent.cellY].type =
 			"tower";
 		const newTower = defaultTower(`test-${Math.random() * 1000}`);
 		newTower.position = {
-			x: cellClickEvent.cellX,
+			x: cellClickEvent.cellY,
 			y: cellClickEvent.cellY,
 		};
 		gameState.towers.push(newTower);
 		console.log("create tower");
 	} else if (
-		gameState.grid[cellClickEvent.cellX][cellClickEvent.cellY].type ==
+		gameState.grid[cellClickEvent.cellY][cellClickEvent.cellY].type ==
 		"empty"
 	) {
-		gameState.grid[cellClickEvent.cellX][cellClickEvent.cellY].type =
+		gameState.grid[cellClickEvent.cellY][cellClickEvent.cellY].type =
 			"path";
 		console.log("create path");
 	} else if (
-		gameState.grid[cellClickEvent.cellX][cellClickEvent.cellY].type ==
+		gameState.grid[cellClickEvent.cellY][cellClickEvent.cellY].type ==
 		"tower"
 	) {
-		gameState.grid[cellClickEvent.cellX][cellClickEvent.cellY].type =
+		gameState.grid[cellClickEvent.cellY][cellClickEvent.cellY].type =
 			"empty";
 		console.log("reset to empty");
 	}
@@ -252,7 +249,7 @@ function selectPath(inputs: InputEvent[], state: GameState): GameState {
 
 	for (const input of inputs) {
 		if (input.inputType === "cellClick") {
-			const clickedCell = newState.grid[input.cellY][input.cellX];
+			const clickedCell = newState.grid[input.cellY][input.cellY];
 			const result = finalPathCellClick(newState, clickedCell);
 			if (result) newState = result;
 		}
